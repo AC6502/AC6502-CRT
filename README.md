@@ -52,7 +52,7 @@ After calling `KernalInit`, the full Kernal jump table is available. Key entry p
 | `$A030` | `Beep` | Play startup beep (skips if no SID) |
 | `$A018` | `VideoClear` | Clear screen and reset cursor (skips if no video card) |
 | `$A01E` | `VideoSetCursor` | Set cursor position (X=col, Y=row; skips if no video card) |
-| `$A00F` | `SetIOMode` | Set console output mode (A=0 video, A=1 serial) |
+| `$A00F` | `SetIOMode` | Set console output mode (A=0 video, A=1 serial, A=2 video mirrored to serial on BIOS 1.8 and 2.2 or later) |
 
 See `6502.inc` for the complete jump table and hardware register definitions. On BIOS 2.x the jump table grew by thirteen PICOVDP entries (`VdpInfo` through `VdpStatus`, `$A0B1–$A0D5`): see Section 4 of `6502-VDP.inc`.
 
