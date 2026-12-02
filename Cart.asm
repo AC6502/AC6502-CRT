@@ -9,6 +9,46 @@
 .endif
 
 ; =============================================================================
+;   WHAT THE CARTRIDGE NEEDS
+; =============================================================================
+;   The cards this cartridge can't run without: the solid symbols on its label.
+;   If one is missing, the cartridge says so at power-on in the label's words,
+;   as in NEEDS SID, and stops.  Add the HW_ names of the cards together with |:
+;
+;     symbol               name
+;     ------               ----
+;     RAM 256              HW_RAM_L
+;     RAM 512              HW_RAM_L | HW_RAM_H
+;     RTC                  HW_RTC
+;     CF                   HW_CF
+;     SER                  HW_SC
+;     JOY, KEY, VIA        HW_GPIO      the message says VIA: the BIOS finds the
+;                                       VIA, not what is plugged into it
+;     SID                  HW_SID
+;     TMS, VDP             HW_VID
+;
+;   A game with sound that has to have a screen and a joystick or keyboard:
+;
+;     NEEDS = HW_VID | HW_GPIO
+;
+;   The SID isn't there because the game plays without it.  That is an outline
+;   symbol: test HW_PRESENT where you use the card instead.
+;
+;   0 needs nothing, and leaves the check out of the cartridge altogether.
+; =============================================================================
+
+NEEDS = 0
+
+; The message's word for a missing video card.  A cartridge built with 6502.inc
+; that uses the Kernal, Text mode or Graphics I runs on either card.  If yours
+; uses Graphics II or Multicolor, which a 6502-PICOVDP doesn't have, make it "TMS".
+.ifdef VDP
+.define VIDEO_WORD "VDP"
+.else
+.define VIDEO_WORD "TMS/VDP"
+.endif
+
+; =============================================================================
 ;   THE FLASH CART BUILD  (make FLASH=128K|256K|512K|1M)
 ; =============================================================================
 ;   A Flash Cart is banked: $C000-$DFFF is an 8 KB window onto whichever bank
@@ -123,6 +163,10 @@ CartReset:
 @Halt:
   bra @Halt                     ; A cartridge has nothing to return to
 @Bios2:
+.endif
+
+.if NEEDS
+  jsr CheckNeeds                ; Stops here if a card in NEEDS is missing
 .endif
 
   ; --- Optional: play startup beep for audible feedback ---
@@ -430,6 +474,70 @@ BankedMsg:
 .ifdef VDP
 NeedsBios2Msg:
   .byte "NEEDS BIOS 2 AND A 6502-PICOVDP", CHAR_CR, CHAR_LF, $00
+.endif
+
+.if NEEDS
+
+; =============================================================================
+;   CheckNeeds — stop, and say why, if a card in NEEDS is missing
+; =============================================================================
+;   Call it after KernalInit, which fills in HW_PRESENT.  It returns if every
+;   card is there.  If not, it prints NEEDS and each missing card's symbol, and
+;   never returns.  With no video card the message goes to the serial port; with
+;   no serial port either there is nowhere to print it.
+;
+;   Modifies: Flags, A, X, Y, STR_PTR
+; =============================================================================
+
+CheckNeeds:
+  lda HW_PRESENT
+  eor #$ff                      ; The cards that are missing...
+  and #NEEDS                    ; ...that this cartridge needs
+  beq @Fitted
+  lda #<NeedsMsg
+  ldy #>NeedsMsg
+  jsr PrintStr
+  ldx #$00
+@Next:
+  lda HW_PRESENT
+  eor #$ff
+  and #NEEDS
+  and NeedMask,x
+  beq @Skip
+  lda NeedWordLo,x
+  ldy NeedWordHi,x
+  jsr PrintStr                  ; Preserves X
+@Skip:
+  inx
+  cpx #(NeedWordLo - NeedMask)
+  bne @Next
+  jsr PrintCRLF
+@Halt:
+  bra @Halt                     ; A cartridge has nothing to return to
+@Fitted:
+  rts
+
+; In the order the BIOS 2.x power-on line names them.
+NeedMask:
+  .byte HW_RAM_L | HW_RAM_H, HW_RTC, HW_CF, HW_SC, HW_GPIO, HW_SID, HW_VID
+NeedWordLo:
+  .lobytes WordRam, WordRtc, WordCf, WordSer, WordVia, WordSid, WordVid
+NeedWordHi:
+  .hibytes WordRam, WordRtc, WordCf, WordSer, WordVia, WordSid, WordVid
+
+NeedsMsg: .byte "NEEDS", $00
+.if NEEDS & HW_RAM_H
+WordRam:  .byte " RAM 512", $00
+.else
+WordRam:  .byte " RAM 256", $00
+.endif
+WordRtc:  .byte " RTC", $00
+WordCf:   .byte " CF", $00
+WordSer:  .byte " SER", $00
+WordVia:  .byte " VIA", $00
+WordSid:  .byte " SID", $00
+WordVid:  .byte " ", VIDEO_WORD, $00
+
 .endif
 
 ; =============================================================================

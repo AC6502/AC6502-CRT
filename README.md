@@ -80,6 +80,50 @@ beq @NoVideo           ; Skip video-specific code if not
 
 On BIOS 2.x, `HW_VID` means a 6502-PICOVDP with its built-in font.
 
+## What it needs
+
+**This template needs nothing but a console:** a screen or a serial port. It beeps if there is a SID.
+
+Put a line like that near the top of your own cartridge's README, in the words of the [cartridge symbols](https://github.com/acwright/6502-VCS#cad), and the same symbols on its label:
+
+> **What it needs:** TMS or VDP, JOY or KEY. Uses SID if it's fitted.
+
+Then tell the cartridge, with one line at the top of `Cart.asm`:
+
+```asm
+NEEDS = HW_VID | HW_GPIO
+```
+
+At power-on, after `KernalInit`, the cartridge checks `HW_PRESENT` for every card in `NEEDS`. If one is missing it prints the label's word for it and stops:
+
+```
+NEEDS VIA
+```
+
+| On the label | In `NEEDS` | Printed |
+|---|---|---|
+| `RAM 256` | `HW_RAM_L` | `RAM 256` |
+| `RAM 512` | `HW_RAM_L \| HW_RAM_H` | `RAM 512` |
+| `RTC` | `HW_RTC` | `RTC` |
+| `CF` | `HW_CF` | `CF` |
+| `SER` | `HW_SC` | `SER` |
+| `JOY`, `KEY`, `VIA` | `HW_GPIO` | `VIA` |
+| `SID` | `HW_SID` | `SID` |
+| `TMS`, `VDP` | `HW_VID` | `TMS/VDP`, or `VDP` in a `VDP=1` build |
+
+- **`NEEDS` is for the solid symbols only.** A card the cartridge can do without has an outline symbol: test `HW_PRESENT` where you use it.
+- **`NEEDS = 0`, as the template ships, leaves the check out altogether.** `Cart.crt` is the same bytes as before the check existed.
+- **The joystick and the keyboard print as `VIA`,** because the BIOS finds the VIA they are read through, not what is plugged into it.
+- **The message goes to the screen, or to the serial port if there's no video card.** With neither, the cartridge stops without a message.
+- **A cartridge that runs only on a TMS9918A,** because it uses Graphics II or Multicolor, changes `VIDEO_WORD` to `"TMS"`. On BIOS 2.x it passes the check with a 6502-PICOVDP fitted, and then draws the wrong picture: the label is what says it needs the other card.
+- **The check doesn't cover the clock speed or the BIOS release.** Nothing reports the clock speed, so the label has to. For the BIOS release, call `KernalVersion`.
+
+To see the message without pulling a card, leave the card out of the emulator:
+
+```bash
+6502 run --headless --empty sound --cart Cart.crt
+```
+
 ## Building for the 6502-PICOVDP
 
 `make VDP=1` builds `Cart-VDP.crt` with `6502-VDP.inc` instead of `6502.inc`. `Cart.asm` picks the include with the `VDP` symbol, which the Makefile passes to ca65:
@@ -282,7 +326,7 @@ Burns `Cart.crt` to an AT28C256 EEPROM using a TL866-compatible programmer and m
 
 ## Customizing
 
-1. Edit `Cart.asm` — replace the example code after `cli` with your program
+1. Edit `Cart.asm` — set `NEEDS` to the cards the cartridge can't run without, and replace the example code after `cli` with your program
 2. The `CartReset` label is called on power-on; `KernalInit` is already called for you
 3. Add additional `.asm` files and `.include` them from `Cart.asm` as needed
 4. The cartridge has ~16 KB of ROM space (`$C000–$FFF9`) for code and data
