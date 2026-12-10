@@ -10,7 +10,7 @@ A 6502 assembly language cartridge template for the [AC6502](https://github.com/
 
 Cartridges for this system overlay the ROM address space from `$C000–$FFFF`, replacing the BASIC interpreter, Wozmon, the CPU vectors and, on BIOS 1.x, the Monitor with custom code. The Kernal remains accessible underneath — `$A000–$B7FF` plus the character set at `$B800–$BFFF` on BIOS 1.x, all of `$A000–$BFFF` on BIOS 2.x — providing hardware initialization, character I/O, video, sound, storage, and other system services through a stable jump table.
 
-The template builds two ways from the same source: `make` for any ACE on BIOS 1.x with a TMS9918A, and `make VDP=1` for an ACE converted to a [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) on BIOS 2.x. See [Building for the AC6502-PICOVDP](#building-for-the-6502-picovdp).
+The template builds two ways from the same source: `make` for any ACE on BIOS 1.x with a TMS9918A, and `make VDP=1` for an ACE converted to an [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) on BIOS 2.x. See [Building for the AC6502-PICOVDP](#building-for-the-ac6502-picovdp).
 
 When the cartridge works, [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) is
 where a small one goes: demos, samples, scratchpads and tests, each in a
