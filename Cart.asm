@@ -248,7 +248,7 @@ BankedMsg:
 ;   call SaveGame / LoadGame.
 ;
 ;   The command set is AC6502-VCS PLAN.md §3.  The runnable version of this, with
-;   a chapter around it, is the 6502-DOCS sample `flash-save.asm` and *Bigger
+;   a chapter around it, is the AC6502-DOCS sample `flash-save.asm` and *Bigger
 ;   cartridges*; what is here is the same thing shaped as something you would
 ;   keep.
 ;
@@ -283,11 +283,11 @@ BankedMsg:
 ;   interrupt off if you have enabled it: an IRQ during the window fetches a
 ;   vector out of a chip that is answering with status.
 ;
-;   6502-EMULATOR models that busy window, so a routine that gets this wrong
+;   AC6502-EMULATOR models that busy window, so a routine that gets this wrong
 ;   hangs there exactly as it would on the board.  The PicoCalc port and the DB
 ;   Emulator complete instantly and would run it happily — which is why the
 ;   emulator is where a self-programming cart gets developed.  It is recorded in
-;   6502-DOCS ACCURACY.md as A76.
+;   AC6502-DOCS ACCURACY.md as A76.
 ;
 ;   The copy needs no relocating: every address below is an absolute constant
 ;   and every branch is relative, so the same bytes work wherever they land.

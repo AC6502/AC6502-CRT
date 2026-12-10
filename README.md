@@ -3,8 +3,8 @@ AC6502-CRT
 
 A 6502 assembly language cartridge template for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems.
 
-> 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
-> This template is walked through end to end in [Writing a cartridge](https://acwright.github.io/6502-DOCS/assembly/cartridges).
+> 📖 **Guide:** [AC6502 Documentation](https://docs.ac6502.org/) — the user's and programmer's guide for the whole family.
+> This template is walked through end to end in [Writing a cartridge](https://docs.ac6502.org/assembly/cartridges).
 
 ## Overview
 
@@ -256,7 +256,7 @@ They rest on one guarantee that nothing else in the build would notice losing: *
 
 A Flash Cart can write to itself, which is how a cartridge saves: erase a 4 KB sector, then program bytes into it. `Cart.asm` carries a **commented** `SaveGame` / `LoadGame` pair showing the command sequences, why the routine has to run from RAM with interrupts off, and both of the standard polling loops. By convention across the family, saves live in the **top 4 KB sector of the highest usable bank**, which is the same unit the `.sav` sidecar and `6502-flash merge` work in.
 
-A save written while testing **can never end up on a chip by accident**: emulators keep it in a `<stem>.sav` file beside the `.crt`, the `.crt` itself is opened read-only, and `6502-flash program` has no flag that folds one in. For the whole story, with a runnable sample, see the 6502-DOCS chapter *Bigger cartridges*.
+A save written while testing **can never end up on a chip by accident**: emulators keep it in a `<stem>.sav` file beside the `.crt`, the `.crt` itself is opened read-only, and `6502-flash program` has no flag that folds one in. For the whole story, with a runnable sample, see the AC6502-DOCS chapter *Bigger cartridges*.
 
 ## Building
 
@@ -279,7 +279,7 @@ brew install minipro
 
 #### Optional: 6502 CLI (for `make run`)
 
-Installed via the [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) app's Settings → Command Line → Install.
+Installed via the [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) app's Settings → Command Line → Install.
 
 ### Build Commands
 
@@ -336,12 +336,12 @@ Burns `Cart.crt` to an AT28C256 EEPROM using a TL866-compatible programmer and m
 - [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
 - [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind the Kernal jump table: `6502.inc` is its 1.6 API, `6502-VDP.inc` its 2.x API
 - [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card `6502-VDP.inc` is for
-- [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — run a cartridge without burning an EEPROM (`make run`)
+- [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) — run a cartridge without burning an EEPROM (`make run`)
 - [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) — the same idea for RAM programs loaded from BASIC
 - [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) — the same idea for a raw binary with no BASIC stub
 - [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) — where small assembly programs live: demos, samples and tests, with worked examples of this template
 - [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) / [AC6502-C](https://github.com/AC6502/AC6502-C) — the same collection for BASIC listings and for C
-- [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site: the cross-development and assembly guides, and the printable reference cards
+- [AC6502-DOCS](https://github.com/AC6502/AC6502-DOCS) — the documentation site: the cross-development and assembly guides, and the printable reference cards
 
 ## License
 

@@ -1244,7 +1244,7 @@ Current file: Cart.asm
 00004Br 1               ;   call SaveGame / LoadGame.
 00004Br 1               ;
 00004Br 1               ;   The command set is AC6502-VCS PLAN.md §3.  The runnable version of this, with
-00004Br 1               ;   a chapter around it, is the 6502-DOCS sample `flash-save.asm` and *Bigger
+00004Br 1               ;   a chapter around it, is the AC6502-DOCS sample `flash-save.asm` and *Bigger
 00004Br 1               ;   cartridges*; what is here is the same thing shaped as something you would
 00004Br 1               ;   keep.
 00004Br 1               ;
@@ -1279,11 +1279,11 @@ Current file: Cart.asm
 00004Br 1               ;   interrupt off if you have enabled it: an IRQ during the window fetches a
 00004Br 1               ;   vector out of a chip that is answering with status.
 00004Br 1               ;
-00004Br 1               ;   6502-EMULATOR models that busy window, so a routine that gets this wrong
+00004Br 1               ;   AC6502-EMULATOR models that busy window, so a routine that gets this wrong
 00004Br 1               ;   hangs there exactly as it would on the board.  The PicoCalc port and the DB
 00004Br 1               ;   Emulator complete instantly and would run it happily — which is why the
 00004Br 1               ;   emulator is where a self-programming cart gets developed.  It is recorded in
-00004Br 1               ;   6502-DOCS ACCURACY.md as A76.
+00004Br 1               ;   AC6502-DOCS ACCURACY.md as A76.
 00004Br 1               ;
 00004Br 1               ;   The copy needs no relocating: every address below is an absolute constant
 00004Br 1               ;   and every branch is relative, so the same bytes work wherever they land.
