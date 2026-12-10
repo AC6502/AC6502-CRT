@@ -61,7 +61,7 @@ cartridge uses most, interrupt handling, and the `NEEDS` check in full.
 **This template needs nothing but a console:** a screen or a serial port. It beeps if there is a SID.
 
 Put a line like that near the top of your own cartridge's README, in the words of the
-[cartridge symbols](https://github.com/AC6502/AC6502-VCS#cad), and the same symbols on its label. Then set `NEEDS`
+[cartridge symbols](https://github.com/AC6502/AC6502-VCS/blob/main/CAD/README.md), and the same symbols on its label. Then set `NEEDS`
 at the top of `Cart.asm` to the cards it can't do without, and at power-on the cartridge prints the label's word for
 a missing one, such as `NEEDS VIA`, and stops. [What it needs](docs/reference.md#what-it-needs) has the symbols, the
 `HW_*` bits and what each prints.

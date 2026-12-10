@@ -69,7 +69,7 @@ On BIOS 2.x, `HW_VID` means an AC6502-PICOVDP with its built-in font.
 
 **This template needs nothing but a console:** a screen or a serial port. It beeps if there is a SID.
 
-Put a line like that near the top of your own cartridge's README, in the words of the [cartridge symbols](https://github.com/AC6502/AC6502-VCS#cad), and the same symbols on its label:
+Put a line like that near the top of your own cartridge's README, in the words of the [cartridge symbols](https://github.com/AC6502/AC6502-VCS/blob/main/CAD/README.md), and the same symbols on its label:
 
 > **What it needs:** TMS or VDP, JOY or KEY. Uses SID if it's fitted.
 
