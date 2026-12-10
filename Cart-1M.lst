@@ -4,7 +4,7 @@ Current file: Cart.asm
 
 000000r 1               .setcpu "65C02"
 000000r 1               
-000000r 1               ; make VDP=1 builds for an ACE with a 6502-PICOVDP on BIOS 2.x;
+000000r 1               ; make VDP=1 builds for an ACE with an AC6502-PICOVDP on BIOS 2.x;
 000000r 1               ; the default builds for the TMS9918A on BIOS 1.x.
 000000r 1               .ifdef VDP
 000000r 1               .include "6502-VDP.inc"
@@ -1033,7 +1033,7 @@ Current file: Cart.asm
 000000r 1               
 000000r 1               ; The message's word for a missing video card.  A cartridge built with 6502.inc
 000000r 1               ; that uses the Kernal, Text mode or Graphics I runs on either card.  If yours
-000000r 1               ; uses Graphics II or Multicolor, which a 6502-PICOVDP doesn't have, make it "TMS".
+000000r 1               ; uses Graphics II or Multicolor, which an AC6502-PICOVDP doesn't have, make it "TMS".
 000000r 1               .ifdef VDP
 000000r 1               .define VIDEO_WORD "VDP"
 000000r 1               .else
@@ -1469,7 +1469,7 @@ Current file: Cart.asm
 00004Br 1               
 00004Br 1               .ifdef VDP
 00004Br 1               NeedsBios2Msg:
-00004Br 1                 .byte "NEEDS BIOS 2 AND A 6502-PICOVDP", CHAR_CR, CHAR_LF, $00
+00004Br 1                 .byte "NEEDS BIOS 2 AND AN AC6502-PICOVDP", CHAR_CR, CHAR_LF, $00
 00004Br 1               .endif
 00004Br 1               
 00004Br 1               .if NEEDS

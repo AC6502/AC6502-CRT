@@ -1,6 +1,6 @@
 .setcpu "65C02"
 
-; make VDP=1 builds for an ACE with a 6502-PICOVDP on BIOS 2.x;
+; make VDP=1 builds for an ACE with an AC6502-PICOVDP on BIOS 2.x;
 ; the default builds for the TMS9918A on BIOS 1.x.
 .ifdef VDP
 .include "6502-VDP.inc"
@@ -41,7 +41,7 @@ NEEDS = 0
 
 ; The message's word for a missing video card.  A cartridge built with 6502.inc
 ; that uses the Kernal, Text mode or Graphics I runs on either card.  If yours
-; uses Graphics II or Multicolor, which a 6502-PICOVDP doesn't have, make it "TMS".
+; uses Graphics II or Multicolor, which an AC6502-PICOVDP doesn't have, make it "TMS".
 .ifdef VDP
 .define VIDEO_WORD "VDP"
 .else
@@ -473,7 +473,7 @@ BankedMsg:
 
 .ifdef VDP
 NeedsBios2Msg:
-  .byte "NEEDS BIOS 2 AND A 6502-PICOVDP", CHAR_CR, CHAR_LF, $00
+  .byte "NEEDS BIOS 2 AND AN AC6502-PICOVDP", CHAR_CR, CHAR_LF, $00
 .endif
 
 .if NEEDS

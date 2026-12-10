@@ -10,7 +10,7 @@ A 6502 assembly language cartridge template for the [AC6502](https://github.com/
 
 Cartridges for this system overlay the ROM address space from `$C000–$FFFF`, replacing the BASIC interpreter, Wozmon, the CPU vectors and, on BIOS 1.x, the Monitor with custom code. The Kernal remains accessible underneath — `$A000–$B7FF` plus the character set at `$B800–$BFFF` on BIOS 1.x, all of `$A000–$BFFF` on BIOS 2.x — providing hardware initialization, character I/O, video, sound, storage, and other system services through a stable jump table.
 
-The template builds two ways from the same source: `make` for any ACE on BIOS 1.x with a TMS9918A, and `make VDP=1` for an ACE converted to a [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) on BIOS 2.x. See [Building for the 6502-PICOVDP](#building-for-the-6502-picovdp).
+The template builds two ways from the same source: `make` for any ACE on BIOS 1.x with a TMS9918A, and `make VDP=1` for an ACE converted to a [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) on BIOS 2.x. See [Building for the AC6502-PICOVDP](#building-for-the-6502-picovdp).
 
 When the cartridge works, [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) is
 where a small one goes: demos, samples, scratchpads and tests, each in a
@@ -78,7 +78,7 @@ and #HW_VID            ; Is video card present?
 beq @NoVideo           ; Skip video-specific code if not
 ```
 
-On BIOS 2.x, `HW_VID` means a 6502-PICOVDP with its built-in font.
+On BIOS 2.x, `HW_VID` means an AC6502-PICOVDP with its built-in font.
 
 ## What it needs
 
@@ -115,7 +115,7 @@ NEEDS VIA
 - **`NEEDS = 0`, as the template ships, leaves the check out altogether.** `Cart.crt` is the same bytes as before the check existed.
 - **The joystick and the keyboard print as `VIA`,** because the BIOS finds the VIA they are read through, not what is plugged into it.
 - **The message goes to the screen, or to the serial port if there's no video card.** With neither, the cartridge stops without a message.
-- **A cartridge that runs only on a TMS9918A,** because it uses Graphics II or Multicolor, changes `VIDEO_WORD` to `"TMS"`. On BIOS 2.x it passes the check with a 6502-PICOVDP fitted, and then draws the wrong picture: the label is what says it needs the other card.
+- **A cartridge that runs only on a TMS9918A,** because it uses Graphics II or Multicolor, changes `VIDEO_WORD` to `"TMS"`. On BIOS 2.x it passes the check with an AC6502-PICOVDP fitted, and then draws the wrong picture: the label is what says it needs the other card.
 - **The check doesn't cover the clock speed or the BIOS release.** Nothing reports the clock speed, so the label has to. For the BIOS release, call `KernalVersion`.
 
 To see the message without pulling a card, leave the card out of the emulator:
@@ -124,7 +124,7 @@ To see the message without pulling a card, leave the card out of the emulator:
 6502 run --headless --empty sound --cart Cart.crt
 ```
 
-## Building for the 6502-PICOVDP
+## Building for the AC6502-PICOVDP
 
 `make VDP=1` builds `Cart-VDP.crt` with `6502-VDP.inc` instead of `6502.inc`. `Cart.asm` picks the include with the `VDP` symbol, which the Makefile passes to ca65:
 
@@ -136,7 +136,7 @@ To see the message without pulling a card, leave the card out of the emulator:
 .endif
 ```
 
-Start from `6502-VDP.inc` when the cartridge needs anything BIOS 2.x adds: the PICOVDP's modes, layers, palette and sprites (`VC_*` register names), or the Kernal's VDP entries. A cartridge built that way needs an ACE converted to a 6502-PICOVDP, running BIOS 2.x, and **does not run on a TMS9918A**. Its build checks `KernalVersion` after `KernalInit` and, on BIOS 1.x, prints `NEEDS BIOS 2 AND A 6502-PICOVDP` and halts.
+Start from `6502-VDP.inc` when the cartridge needs anything BIOS 2.x adds: the PICOVDP's modes, layers, palette and sprites (`VC_*` register names), or the Kernal's VDP entries. A cartridge built that way needs an ACE converted to an AC6502-PICOVDP, running BIOS 2.x, and **does not run on a TMS9918A**. Its build checks `KernalVersion` after `KernalInit` and, on BIOS 1.x, prints `NEEDS BIOS 2 AND AN AC6502-PICOVDP` and halts.
 
 A cartridge built with `6502.inc` needs no VDP build to run on 2.x. `KernalInit` leaves the PICOVDP in the TMS9918-compatible submode it resets to, and the Text console comes up the first time the cartridge prints, so a legacy cartridge runs unchanged whether it prints through the Kernal or drives the video chip itself.
 
@@ -286,7 +286,7 @@ Installed via the [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) a
 | Command | Description |
 |---------|-------------|
 | `make` | Build the cartridge ROM (`Cart.crt`) |
-| `make VDP=1` | Build the 6502-PICOVDP / BIOS 2.x version (`Cart-VDP.crt`) |
+| `make VDP=1` | Build the AC6502-PICOVDP / BIOS 2.x version (`Cart-VDP.crt`) |
 | `make FLASH=512K` | Build a banked Flash Cart image (`Cart-512K.crt`) — see [Building for the Flash Cart](#building-for-the-flash-cart) |
 | `make view` | Display hexdump of the built ROM |
 | `make size` | Report how much of the cartridge each segment uses |
@@ -320,7 +320,7 @@ Burns `Cart.crt` to an AT28C256 EEPROM using a TL866-compatible programmer and m
 |------|---------|
 | `Cart.asm` | Main cartridge source — entry point, example code, vectors |
 | `6502.inc` | System include file for BIOS 1.x and the TMS9918A — Kernal jump table, hardware registers, constants |
-| `6502-VDP.inc` | System include file for BIOS 2.x and the 6502-PICOVDP (identical to AC6502-ASM's) |
+| `6502-VDP.inc` | System include file for BIOS 2.x and the AC6502-PICOVDP (identical to AC6502-ASM's) |
 | `6502.cfg` | Linker configuration — memory layout for cartridge ROM |
 | `Makefile` | Build system |
 
@@ -335,7 +335,7 @@ Burns `Cart.crt` to an AT28C256 EEPROM using a TL866-compatible programmer and m
 
 - [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
 - [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind the Kernal jump table: `6502.inc` is its 1.6 API, `6502-VDP.inc` its 2.x API
-- [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card `6502-VDP.inc` is for
+- [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card `6502-VDP.inc` is for
 - [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) — run a cartridge without burning an EEPROM (`make run`)
 - [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) — the same idea for RAM programs loaded from BASIC
 - [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) — the same idea for a raw binary with no BASIC stub
