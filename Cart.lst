@@ -1051,7 +1051,7 @@ Current file: Cart.asm
 000000r 1               ;   Everything new here is inside `.ifdef FLASH`, so `make` with no arguments
 000000r 1               ;   produces the same 32,768 bytes it always has.
 000000r 1               ;
-000000r 1               ;   The mapper is specified in 6502-VCS PLAN.md §2 and is not re-decided here.
+000000r 1               ;   The mapper is specified in AC6502-VCS PLAN.md §2 and is not re-decided here.
 000000r 1               ; =============================================================================
 000000r 1               
 000000r 1               .ifdef FLASH
@@ -1241,7 +1241,7 @@ Current file: Cart.asm
 00002Er 1               ;   this ships as comments.  Uncomment it, set SAVE_BANK for your target, and
 00002Er 1               ;   call SaveGame / LoadGame.
 00002Er 1               ;
-00002Er 1               ;   The command set is 6502-VCS PLAN.md §3.  The runnable version of this, with
+00002Er 1               ;   The command set is AC6502-VCS PLAN.md §3.  The runnable version of this, with
 00002Er 1               ;   a chapter around it, is the 6502-DOCS sample `flash-save.asm` and *Bigger
 00002Er 1               ;   cartridges*; what is here is the same thing shaped as something you would
 00002Er 1               ;   keep.
@@ -1250,7 +1250,7 @@ Current file: Cart.asm
 00002Er 1               ;   -----------------
 00002Er 1               ;   By convention across the whole rollout, saves live in the TOP SECTOR OF THE
 00002Er 1               ;   HIGHEST USABLE BANK.  The unit is the chip's 4 KB erase sector, which is
-00002Er 1               ;   also the record size of the `.sav` sidecar (6502-VCS PLAN.md §4) — so
+00002Er 1               ;   also the record size of the `.sav` sidecar (AC6502-VCS PLAN.md §4) — so
 00002Er 1               ;   `6502-flash merge` and every emulator's save file are talking about the same
 00002Er 1               ;   4 KB as this routine is.
 00002Er 1               ;

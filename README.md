@@ -1,4 +1,4 @@
-6502-CRT
+AC6502-CRT
 ========
 
 A 6502 assembly language cartridge template for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems.
@@ -12,11 +12,11 @@ Cartridges for this system overlay the ROM address space from `$C000–$FFFF`, r
 
 The template builds two ways from the same source: `make` for any ACE on BIOS 1.x with a TMS9918A, and `make VDP=1` for an ACE converted to a [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) on BIOS 2.x. See [Building for the 6502-PICOVDP](#building-for-the-6502-picovdp).
 
-When the cartridge works, [6502-ASM](https://github.com/AC6502/AC6502-ASM) is
+When the cartridge works, [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) is
 where a small one goes: demos, samples, scratchpads and tests, each in a
 directory of its own, and `HelloWorldCart` and `BankedDemo` there are
-cartridges of this shape. [6502-BAS](https://github.com/AC6502/AC6502-BAS) and
-[6502-C](https://github.com/AC6502/AC6502-C) are the same collection for BASIC
+cartridges of this shape. [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) and
+[AC6502-C](https://github.com/AC6502/AC6502-C) are the same collection for BASIC
 and C. A finished game or application gets a repository of its own instead.
 
 ### How It Works
@@ -320,7 +320,7 @@ Burns `Cart.crt` to an AT28C256 EEPROM using a TL866-compatible programmer and m
 |------|---------|
 | `Cart.asm` | Main cartridge source — entry point, example code, vectors |
 | `6502.inc` | System include file for BIOS 1.x and the TMS9918A — Kernal jump table, hardware registers, constants |
-| `6502-VDP.inc` | System include file for BIOS 2.x and the 6502-PICOVDP (identical to 6502-ASM's) |
+| `6502-VDP.inc` | System include file for BIOS 2.x and the 6502-PICOVDP (identical to AC6502-ASM's) |
 | `6502.cfg` | Linker configuration — memory layout for cartridge ROM |
 | `Makefile` | Build system |
 
@@ -333,14 +333,14 @@ Burns `Cart.crt` to an AT28C256 EEPROM using a TL866-compatible programmer and m
 
 ## Related
 
-- [6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
-- [6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind the Kernal jump table: `6502.inc` is its 1.6 API, `6502-VDP.inc` its 2.x API
+- [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
+- [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind the Kernal jump table: `6502.inc` is its 1.6 API, `6502-VDP.inc` its 2.x API
 - [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card `6502-VDP.inc` is for
 - [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — run a cartridge without burning an EEPROM (`make run`)
-- [6502-PRG](https://github.com/AC6502/AC6502-PRG) — the same idea for RAM programs loaded from BASIC
-- [6502-BIN](https://github.com/AC6502/AC6502-BIN) — the same idea for a raw binary with no BASIC stub
-- [6502-ASM](https://github.com/AC6502/AC6502-ASM) — where small assembly programs live: demos, samples and tests, with worked examples of this template
-- [6502-BAS](https://github.com/AC6502/AC6502-BAS) / [6502-C](https://github.com/AC6502/AC6502-C) — the same collection for BASIC listings and for C
+- [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) — the same idea for RAM programs loaded from BASIC
+- [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) — the same idea for a raw binary with no BASIC stub
+- [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) — where small assembly programs live: demos, samples and tests, with worked examples of this template
+- [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) / [AC6502-C](https://github.com/AC6502/AC6502-C) — the same collection for BASIC listings and for C
 - [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site: the cross-development and assembly guides, and the printable reference cards
 
 ## License

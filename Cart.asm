@@ -59,7 +59,7 @@ NEEDS = 0
 ;   Everything new here is inside `.ifdef FLASH`, so `make` with no arguments
 ;   produces the same 32,768 bytes it always has.
 ;
-;   The mapper is specified in 6502-VCS PLAN.md §2 and is not re-decided here.
+;   The mapper is specified in AC6502-VCS PLAN.md §2 and is not re-decided here.
 ; =============================================================================
 
 .ifdef FLASH
@@ -247,7 +247,7 @@ BankedMsg:
 ;   this ships as comments.  Uncomment it, set SAVE_BANK for your target, and
 ;   call SaveGame / LoadGame.
 ;
-;   The command set is 6502-VCS PLAN.md §3.  The runnable version of this, with
+;   The command set is AC6502-VCS PLAN.md §3.  The runnable version of this, with
 ;   a chapter around it, is the 6502-DOCS sample `flash-save.asm` and *Bigger
 ;   cartridges*; what is here is the same thing shaped as something you would
 ;   keep.
@@ -256,7 +256,7 @@ BankedMsg:
 ;   -----------------
 ;   By convention across the whole rollout, saves live in the TOP SECTOR OF THE
 ;   HIGHEST USABLE BANK.  The unit is the chip's 4 KB erase sector, which is
-;   also the record size of the `.sav` sidecar (6502-VCS PLAN.md §4) — so
+;   also the record size of the `.sav` sidecar (AC6502-VCS PLAN.md §4) — so
 ;   `6502-flash merge` and every emulator's save file are talking about the same
 ;   4 KB as this routine is.
 ;
