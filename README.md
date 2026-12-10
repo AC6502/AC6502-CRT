@@ -24,7 +24,7 @@ It builds three ways from the same source:
 
 ## Use this template
 
-1. **Copy it:** `git clone https://github.com/AC6502/AC6502-CRT.git MyCart`, or download it as a ZIP from the
+1. **Copy it:** click **Use this template** at the top of this page to start your own repository from it, or run `git clone https://github.com/AC6502/AC6502-CRT.git MyCart`, or download it as a ZIP from the
    **Code** button.
 2. **Install the tools:** [cc65](https://cc65.github.io/) (`brew install cc65` on macOS) assembles it, and
    [minipro](https://gitlab.com/DavidGriffith/minipro) (`brew install minipro`) burns it with a TL866 programmer.
