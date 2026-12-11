@@ -9,7 +9,8 @@
 //   node tools/make-cart-cfg.mjs            rewrite all four
 //   node tools/make-cart-cfg.mjs --check    exit 1 if any is stale
 //
-// The layout is AC6502-CRT PLAN.md §2, over the mapper of AC6502-VCS PLAN.md §2.
+// The layout is the one docs/flash-cart.md gives under "The memory map", over
+// the mapper of AC6502-VCS PLAN.md §2.
 // ld65 writes each MEMORY area that names a file to that file **in declaration
 // order**, which is exactly the flash's linear layout, so a config is: every
 // switchable bank in order, then the fixed bank, then the vectors — and for a
