@@ -111,8 +111,8 @@ A small cartridge, a demo or a test belongs in [AC6502-ASM](https://github.com/A
 its own; `HelloWorldCart` and `BankedDemo` there are cartridges of this shape. A finished game or application gets a
 repository of its own; add it to [the software list](https://docs.ac6502.org/software/) in the docs.
 
-[AGENTS.md](AGENTS.md) is for anyone changing the template itself: the generated Flash Cart configs and the checks
-that keep them right.
+[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) is for anyone changing the template itself: the generated Flash Cart
+configs and the checks that keep them right.
 
 ## Related
 

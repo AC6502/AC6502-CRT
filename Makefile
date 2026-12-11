@@ -87,7 +87,9 @@ flash:
 
 # The four banked configs are generated — 15 to 127 near-identical stanzas is
 # how a hand-written set drifts — and committed, so they can be read, diffed
-# and copied into AC6502-ASM and AC6502-C. check-configs fails on a stale one.
+# and copied into AC6502-ASM. AC6502-C generates its own from the same bank
+# layout, so a layout change goes in both generators. check-configs fails on a
+# stale one.
 configs:
 	node tools/make-cart-cfg.mjs
 
