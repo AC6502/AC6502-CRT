@@ -37,10 +37,9 @@ all you need.
 - **`make check-configs`**: the four banked configs match what the generator writes now.
 - **`make verify-layout`** after a cc65 upgrade: ld65 still writes the banks in the order the configs declare them.
   [Build commands](flash-cart.md#build-commands) says why this matters.
-- **`make check-copies`** in [AC6502-ASM](https://github.com/AC6502/AC6502-ASM), after changing an include or a
-  banked config: its copies still match these.
-- **`tools/check-include.py`** in AC6502-ASM, after changing `6502.inc` or `6502-VDP.inc`: the include agrees with a
-  BIOS build and with AC6502-PICOVDP's `SPEC.md`.
+- **An include or a banked config you changed** is checked by us, when we take your pull request: that every copy in
+  the other repositories still matches, and that the includes agree with a build of the BIOS. With
+  [AC6502-FORGE](https://github.com/AC6502/AC6502-FORGE) beside the other repositories, `forge check copies bios-include` is that check.
 
 ## Conventions
 
