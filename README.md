@@ -109,7 +109,7 @@ shadow, the two bugs, the build commands and saves. The docs' chapter
 
 A small cartridge, a demo or a test belongs in [AC6502-ASM](https://github.com/AC6502/AC6502-ASM), in a directory of
 its own; `HelloWorldCart` and `BankedDemo` there are cartridges of this shape. A finished game or application gets a
-repository of its own; add it to [the software list](https://docs.ac6502.org/software/) in the docs.
+repository of its own; add it to [the software list](https://docs.ac6502.org/software) in the docs.
 
 [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) is for anyone changing the template itself: the generated Flash Cart
 configs and the checks that keep them right.
@@ -122,8 +122,7 @@ configs and the checks that keep them right.
 - [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) — the same idea for a raw binary with no BASIC stub
 - [AC6502-C](https://github.com/AC6502/AC6502-C) — programs and cartridges in C, built with cc65
 
-AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org) and
-[the family in the docs](https://docs.ac6502.org/family/).
+AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org).
 
 ## License
 
