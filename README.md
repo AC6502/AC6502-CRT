@@ -80,7 +80,7 @@ a missing one, such as `NEEDS VIA`, and stops. [What it needs](docs/reference.md
 
 Start from `6502-VDP.inc` when the cartridge needs anything BIOS 2.x adds: the PICOVDP's modes, layers, palette and sprites (`VC_*` register names), or the Kernal's VDP entries. A cartridge built that way needs an ACE converted to an AC6502-PICOVDP, running BIOS 2.x, and **does not run on a TMS9918A**. Its build checks `KernalVersion` after `KernalInit` and, on BIOS 1.x, prints `NEEDS BIOS 2 AND AN AC6502-PICOVDP` and halts.
 
-A cartridge built with `6502.inc` needs no VDP build to run on 2.x. `KernalInit` leaves the PICOVDP in the TMS9918-compatible submode it resets to, and the Text console comes up the first time the cartridge prints, so a legacy cartridge runs unchanged whether it prints through the Kernal or drives the video chip itself.
+A cartridge built with `6502.inc` needs no VDP build to run on 2.x. `KernalInit` leaves the PICOVDP in the TMS9918-compatible submode it resets to, and the Text console comes up the first time the cartridge prints, so a legacy cartridge runs unchanged if it prints through the Kernal, or if it drives the video chip itself from the start. One that prints or calls `InitVideo` first, and then writes the chip's registers for a mode of its own, shows a blank screen: the console has put the card in its own Text mode, where those mode bits do nothing. `KernalInit` loads the font on both lines, so such a cartridge can leave the `InitVideo` call out.
 
 What is different on BIOS 2.x:
 
